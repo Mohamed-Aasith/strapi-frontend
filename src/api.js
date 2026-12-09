@@ -1,26 +1,15 @@
 
-const API_URL = (
+const API_URL = `${(
   import.meta.env.VITE_API_URL || 'http://localhost:1337'
-).replace(/\/$/, '');
+).replace(/\/$/, '')}/api/blogs?populate=*`;
 
 export default API_URL;
 
 export async function fetchBlogs({ signal } = {}) {
-  const query = new URLSearchParams({
-    'fields[0]': 'Student_Name',
-    'fields[1]': 'Course',
-    'fields[2]': 'publishedAt',
-    'sort[0]': 'publishedAt:desc',
-    populate: '*',
-  });
-
- const response = await fetch(
-  `${API_URL}/api/blogs?populate=*`,
-  {
+  const response = await fetch(API_URL, {
     headers: { Accept: 'application/json' },
     signal,
-  }
-);
+  });
 
   const payload = await response.json();
 
