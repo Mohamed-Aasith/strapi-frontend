@@ -14,13 +14,13 @@ export async function fetchBlogs({ signal } = {}) {
     populate: '*',
   });
 
-  const response = await fetch(
-    `${API_URL}/api/blogs?${query}`,
-    {
-      headers: { Accept: 'application/json' },
-      signal,
-    }
-  );
+ const response = await fetch(
+  `${API_URL}/api/blogs?populate=*`,
+  {
+    headers: { Accept: 'application/json' },
+    signal,
+  }
+);
 
   const payload = await response.json();
 
